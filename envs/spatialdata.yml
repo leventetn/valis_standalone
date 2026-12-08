@@ -1,0 +1,22 @@
+# Step 5: SpatialData output.
+#   mamba env create -f envs/spatialdata.yml
+#   conda list -n valis_pipeline_spatialdata --explicit > envs/spatialdata.lock.txt     (then commit it)
+# spatialdata, zarr, numpy and Python match the histo pipeline v1.0.0 that writes the stores this step reads and,
+# with spatialdata_mode: original, writes into (histo pipeline_info/histo_software_versions.yml: spatialdata 0.8.0,
+# zarr 3.2.1, numpy 2.4.6, Python 3.12). The old cluster env (spatialdata 0.7.3, zarr 3.1.6) is older than histo's.
+# Resolution checked for linux-64 / Python 3.12 with pip --dry-run on 23 October 2026.
+name: valis_pipeline_spatialdata
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - spatialdata==0.8.0
+      - zarr==3.2.1
+      - numpy==2.4.6
+      - scipy==1.17.1
+      - tifffile==2026.10.15      # 2026.3.3 fails with zarr 3.2 (imports a removed zarr class)
+      - imagecodecs
+      - pyyaml==6.0.3
+      - matplotlib==3.11.2       # cells.jpg (outline check)
