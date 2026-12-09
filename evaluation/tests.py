@@ -195,6 +195,19 @@ def test_sensitivity_to_shift():
     assert r0 > r2 > r6 and n0 > n2 and n0 > n6 and m0 < m2 and m0 < m6, results
 
 
+def test_names_are_text():
+    import yaml
+    from evaluate import check_names
+    check_names(yaml.safe_load("pairs: [{name: '1_2', candidates: {rigid: {stage: rigid}}}]"), "e.yml")
+    for text in ("pairs: [{name: 1_2, candidates: {rigid: {stage: rigid}}}]", "pairs: [{name: a, candidates: {1.20: {stage: rigid}}}]"):
+        try:
+            check_names(yaml.safe_load(text), "e.yml")
+        except SystemExit as error:
+            assert "names are text" in str(error), error
+        else:
+            raise AssertionError(f"no error for {text}")
+
+
 if __name__ == "__main__":
     failed = 0
     for name, test in [(k, v) for k, v in globals().items() if k.startswith("test_")]:

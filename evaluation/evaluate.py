@@ -209,8 +209,17 @@ def aggregate(table):
         n_pairs="count", mean_over_pairs="mean", median_over_pairs="median", min="min", max="max").reset_index()
 
 
+def check_names(given, file):
+    """Pair and candidate names become folder and file names: they must be text (YAML reads 1_2 as the number 12)."""
+    names = [pair.get("name") for pair in given["pairs"]] + [name for pair in given["pairs"] for name in pair.get("candidates", {})]
+    numbers = [name for name in names if not isinstance(name, str)]
+    if numbers:
+        raise SystemExit(f"{file}: pair and candidate names are text, not {numbers}; quote them (YAML reads 1_2 as the number 12)")
+
+
 def main():
     given = yaml.safe_load(Path(sys.argv[1]).read_text())
+    check_names(given, sys.argv[1])
     settings = merged(DEFAULTS, {k: v for k, v in given.items() if k not in ("outdir", "pairs")})
     outdir = Path(given["outdir"])
     outdir.mkdir(parents=True, exist_ok=True)

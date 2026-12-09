@@ -81,6 +81,9 @@ def load(file):
         if "channel_index" in image and ("channel" in image or not isinstance(image["channel_index"], int)
                                          or isinstance(image["channel_index"], bool) or image["channel_index"] < 0):
             raise ValueError(f"{file}: {role} channel_index is a whole number >= 0, and not given together with channel")
+    numbers = [n for n in (config["name"], config["reference"]["name"], config["moving"]["name"]) if not isinstance(n, str)]
+    if numbers:
+        raise ValueError(f"{file}: names are text, not {numbers}; quote them (YAML reads 1_2 as the number 12)")
     if config["reference"]["name"] == config["moving"]["name"]:
         raise ValueError(f"{file}: reference and moving need different names")
     micro = config["micro_um"]

@@ -90,6 +90,13 @@ def test_config_channel_index_checks():
             raises(lambda: load(config_file(folder, {"path": "if.ome.tif", **bad})), "channel_index is a whole number")
 
 
+def test_config_names_are_text():
+    with tempfile.TemporaryDirectory() as folder:
+        path = config_file(folder, {"path": "if.ome.tif"})
+        path.write_text(path.read_text().replace("name: t", "name: 1_2"))
+        raises(lambda: load(path), "names are text")
+
+
 def identity_run(folder, **settings):
     """A finished run of an RGB H&E onto a fluorescence image with an identity rigid map, both 0.5 µm per pixel."""
     import json
