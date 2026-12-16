@@ -46,7 +46,7 @@ pairs:
 grid_um: 1.0
 tile_px: 2048
 map_um: 20
-mount: ""                    # /Volumes on the laptop
+mount: ""                    # prefix for absolute image paths, e.g. /Volumes for a mounted share
 structural: {percentiles: [1, 99]}
 acquisition: {min_fill_area_um2: 10000}
 tissue_mask: {smooth_um: 25, min_object_um2: 10000, min_hole_um2: 2500}

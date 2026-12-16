@@ -15,7 +15,7 @@ Writes  RUN_DIR/qc/landmarks_auto.csv    tier, x/y in µm of reference and movin
         RUN_DIR/qc/landmarks_auto.json   start transformation, points tried / kept / kept in the control, per tier
 Use in qc.py: "agreement with independent patch matching". Both this and VALIS reward image similarity, so the
 agreement can be better than the true accuracy; the shift tolerance also drops points where the tissue tears.
-Thresholds and tiers are those of the colon benchmark (colon_HE_registration/auto_landmarks.py, October 2026).
+Thresholds and tiers are those of our benchmark on serial colon H&E sections (October 2026, not in this repository).
 """
 import json
 import sys

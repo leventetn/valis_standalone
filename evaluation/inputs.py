@@ -39,9 +39,9 @@ BLACK = 10  # H&E pixels with every channel at or below this are not data (one Z
 
 
 def mounted(frame, mount):
-    """A frame whose image path is read through `mount` (e.g. /Volumes for /fast/... on the laptop)."""
+    """A frame whose absolute image path is read through `mount`, a prefix (e.g. /Volumes for a mounted share)."""
     frame = dict(frame)
-    if mount and frame["image"].startswith("/fast/"):
+    if mount and frame["image"].startswith("/"):
         frame["image"] = mount + frame["image"]
     return frame
 

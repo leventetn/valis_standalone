@@ -41,7 +41,7 @@ DEFAULTS = {
     "grid_um": 1.0,     # pixel of the evaluation grid (the fixed image, area-averaged); every filter is in µm on it
     "tile_px": 2048,    # tile core; each metric adds the halo its support needs
     "map_um": 20.0,     # pixel of the stored local maps (block mean of the grid values)
-    "mount": "",        # read /fast/... through e.g. /Volumes (laptop)
+    "mount": "",        # prefix for absolute image paths, e.g. /Volumes for a mounted share
     "structural": {"percentiles": [1, 99]},
     "acquisition": {"min_fill_area_um2": 10000},
     "tissue_mask": {"smooth_um": 25, "min_object_um2": 10000, "min_hole_um2": 2500},

@@ -1,11 +1,11 @@
 """One registration = one YAML file. Read it, fill in defaults, and refuse unknown or missing keys.
 
     name: colon_1_to_2               # folder name of this registration
-    outdir: /fast/.../registrations  # results go to outdir/name/
+    outdir: /path/to/registrations   # results go to outdir/name/
     reference:                       # maps and the SpatialData output are on the grid of this image
       name: he1                      # short name used in file names
       path: /path/to/image.czi       # .czi (RGB) | .ome.tif | .svs; or, for histo output, instead of path:
-      histo: /fast/.../outdir        #   histo outdir (the folder with <sample>.zarr and preprocessing/)
+      histo: /path/to/outdir         #   histo outdir (the folder with <sample>.zarr and preprocessing/)
       sample: sample_1               #   channel defaults to the one histo segmented on (cellpose_channels)
       xenium: /path/to/store.zarr    # or a Xenium SpatialData store (channel defaults to DAPI)
       scene: 0                       # CZI with several scenes only

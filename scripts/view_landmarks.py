@@ -1,11 +1,12 @@
 """Look at the automatic landmarks on both input images in napari. A viewer, not a pipeline step; writes nothing.
 
     python view_landmarks.py RUN_DIR [--tier fine|coarse|all] [--mount /Volumes]
-        (an environment with napari, tifffile, zarr, dask, pandas, pyyaml; on the laptop: colon-viewer)
+        (an environment with napari, tifffile, zarr, dask, pandas, pyyaml)
 
 Reference left, moving right (shifted by the reference width + 1 mm), both in µm. A landmark and its partner carry the
 same number. Layer "pairs" (hidden) draws a line between partners. Hovering a point shows its ncc, peak ratio and back
-error. --mount: the run was made on the cluster and is read through the share, e.g. /fast/... -> /Volumes/fast/...
+error. --mount: the run was made elsewhere and is read through a share; absolute paths get the prefix, e.g.
+/data/... -> /Volumes/data/...
 Coordinates: µm = full-resolution pixel index x pixel size (images.py), which is napari's pixel centre times the scale.
 """
 import argparse
@@ -25,7 +26,7 @@ GAP_UM = 1000
 
 def pyramid(frame, mount):
     """Full-resolution and reduced levels as lazy arrays: RGB (y, x, 3) or the nuclear channel (y, x)."""
-    path = mount + frame["image"] if frame["image"].startswith("/fast/") else frame["image"]
+    path = mount + frame["image"] if mount and frame["image"].startswith("/") else frame["image"]
     group = zarr.open(tifffile.imread(path, aszarr=True), mode="r")
     levels = [da.from_zarr(group[key]) for key in sorted(group.array_keys(), key=int)] if isinstance(group, zarr.Group) else [da.from_zarr(group)]
     if frame["kind"] == "fluorescence" and levels[0].ndim == 3:
@@ -37,7 +38,7 @@ def main():
     parser = argparse.ArgumentParser(description="Automatic landmarks on both input images in napari")
     parser.add_argument("run_dir", type=Path)
     parser.add_argument("--tier", choices=("fine", "coarse", "all"), default="fine")
-    parser.add_argument("--mount", default="", help="prefix for /fast/... paths, e.g. /Volumes on the laptop")
+    parser.add_argument("--mount", default="", help="prefix for absolute image paths, e.g. /Volumes for a mounted share")
     args = parser.parse_args()
     import napari
 
