@@ -159,3 +159,18 @@ valis/      VALIS working folder: delete once the maps exist
 * A completed job is not a correct registration. Errors add up along chains.
 * `scripts/view_landmarks.py RUN_DIR`: both input images side by side in napari with the automatic landmarks (numbered
   pairs); needs an environment with napari (neither the VALIS image nor the step 5 environment has it).
+
+## Citation
+
+The registration itself is VALIS. If you use this repository, cite the VALIS article:
+
+> Gatenbee CD, Baker A-M, Prabhakaran S, Swinyard O, Slebos RJC, Mandal G, Mulholland E, Andor N, Marusyk A, Leedham S,
+> Conejo-Garcia JR, Chung CH, Robertson-Tessi M, Graham TA, Anderson ARA. Virtual alignment of pathology image series
+> for multi-gigapixel whole slide images. *Nature Communications* 14, 4502 (2023).
+> [doi:10.1038/s41467-023-40218-9](https://doi.org/10.1038/s41467-023-40218-9)
+
+and name the VALIS that ran: the fork [josenimo/valis](https://github.com/josenimo/valis) (Jose Nimo; VALIS 1.2.0 with
+the fixes listed in its `README.histo.md`), release
+[v1.2.2](https://github.com/josenimo/valis/releases/tag/v1.2.2), image digest from `valis_image.txt`. Every
+`registration.json` records that digest and the code version of this repository, so a methods section can cite both
+for each run.
